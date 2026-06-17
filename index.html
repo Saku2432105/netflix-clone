@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Logonetflix.png" alt="Netflix" class="nav-logo">
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">TV Shows</a></li>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">New & Popular</a></li>
+          <li><a href="#">My List</a></li>
+          <li><a href="#">Browse by Languages</a></li>
+        </ul>
+      </div>
+      <div class="nav-right">
+        <button class="search-btn" id="searchToggle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <div class="search-bar" id="searchBar">
+          <input type="text" placeholder="Titles, people, genres" id="searchInput">
+          <button id="searchClose">✕</button>
+        </div>
+        <div class="nav-profile">
+          <span class="notification-bell">🔔</span>
+          <div class="profile-avatar">S</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Results Overlay -->
+  <section class="search-results" id="searchResults">
+    <div class="search-results-header">
+      <h2 class="search-results-title">Search Results</h2>
+      <span class="search-results-count" id="searchCount">0 results</span>
+    </div>
+    <div class="search-results-grid" id="searchGrid"></div>
+    <div class="search-no-results" id="searchNoResults">
+      <span class="search-no-icon">🔍</span>
+      <h3>No titles found</h3>
+      <p>Try a different search term or browse our categories below</p>
+    </div>
+  </section>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-backdrop" id="heroBackdrop"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <div class="hero-badge">NETFLIX ORIGINAL</div>
+      <h1 class="hero-title" id="heroTitle">Stranger Things</h1>
+      <div class="hero-meta">
+        <span class="hero-match">98% Match</span>
+        <span class="hero-year">2016</span>
+        <span class="hero-rating">TV-14</span>
+        <span class="hero-seasons">4 Seasons</span>
+        <span class="hero-hd">HD</span>
+      </div>
+      <p class="hero-description" id="heroDesc">
+        When a young boy vanishes, a small town uncovers a mystery involving secret experiments, 
+        terrifying supernatural forces and one strange little girl.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-play">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Play
+        </button>
+        <button class="btn-info">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          More Info
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Rows -->
+  <main class="main-content">
+    <!-- Row 1: Trending Now -->
+    <section class="content-row">
+      <div class="row-header">
+        <h2 class="row-title">Trending Now</h2>
+        <div class="row-controls">
+          <button class="scroll-btn scroll-left" data-row="trending-row">‹</button>
+          <button class="scroll-btn scroll-right" data-row="trending-row">›</button>
+        </div>
+      </div>
+      <div class="row-container" id="trending-row">
+        <!-- Cards will be populated by JS -->
+      </div>
+    </section>
+
+    <!-- Row 2: Popular on Netflix -->
+    <section class="content-row">
+      <div class="row-header">
+        <h2 class="row-title">Popular on Netflix</h2>
+        <div class="row-controls">
+          <button class="scroll-btn scroll-left" data-row="popular-row">‹</button>
+          <button class="scroll-btn scroll-right" data-row="popular-row">›</button>
+        </div>
+      </div>
+      <div class="row-container" id="popular-row"></div>
+    </section>
+
+    <!-- Row 3: New Releases -->
+    <section class="content-row">
+      <div class="row-header">
+        <h2 class="row-title">New Releases</h2>
+        <div class="row-controls">
+          <button class="scroll-btn scroll-left" data-row="releases-row">‹</button>
+          <button class="scroll-btn scroll-right" data-row="releases-row">›</button>
+        </div>
+      </div>
+      <div class="row-container" id="releases-row"></div>
+    </section>
+
+    <!-- Row 4: Action & Adventure -->
+    <section class="content-row">
+      <div class="row-header">
+        <h2 class="row-title">Action & Adventure</h2>
+        <div class="row-controls">
+          <button class="scroll-btn scroll-left" data-row="action-row">‹</button>
+          <button class="scroll-btn scroll-right" data-row="action-row">›</button>
+        </div>
+      </div>
+      <div class="row-container" id="action-row"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="social-links">
+        <a href="#" class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        </a>
+        <a href="#" class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+        <a href="#" class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+        <a href="#" class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195a4.93 4.93 0 00-8.396 4.49A13.99 13.99 0 011.64 3.161a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.937 4.937 0 004.604 3.417 9.868 9.868 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.94 13.94 0 007.557 2.209c9.054 0 13.999-7.496 13.999-13.986 0-.209 0-.42-.015-.63a9.936 9.936 0 002.46-2.548l-.047-.02z"/></svg>
+        </a>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <a href="#">Audio Description</a>
+          <a href="#">Investor Relations</a>
+          <a href="#">Legal Notices</a>
+        </div>
+        <div class="footer-col">
+          <a href="#">Help Center</a>
+          <a href="#">Jobs</a>
+          <a href="#">Cookie Preferences</a>
+        </div>
+        <div class="footer-col">
+          <a href="#">Gift Cards</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Corporate Information</a>
+        </div>
+        <div class="footer-col">
+          <a href="#">Media Center</a>
+          <a href="#">Privacy</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+      <button class="service-code-btn">Service Code</button>
+      <p class="footer-copyright">© 2024 Netflix Clone. This is a demo project.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
